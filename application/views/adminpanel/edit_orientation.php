@@ -1,0 +1,32 @@
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+
+                <div class="card">
+                    <div class="card-header" style="background-color:#cb5c5c;">
+                        <h3 class="card-title" style="color:white;">Edit Orientation</h3>
+                    </div>
+
+                    <div class="card-body" style="background-image:url(../assets/images/deeeee.png); background-size:cover;">
+                        <form action="<?php echo base_url('adminpanel/manage/update_orientation/' . $orientation['id']); ?>" method="POST" enctype="multipart/form-data">
+                            <div class="row">
+                                <div class="col-lg-3">
+                                    <label>Name <span style="color:red;">*</span></label>
+                                    <input type="text" name="name" class="form-control" value="<?php echo $orientation['name']; ?>" required>
+                                </div>
+
+                                <div class="col-lg-3 submit" style="margin-top:30px;">
+                                    <button type="submit" class="btn" style="background-color:#3498db; color:white;">Update</button>
+                                    <a href="<?php echo base_url('adminpanel/manage/orientation'); ?>" class="btn btn-secondary">Cancel</a>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>

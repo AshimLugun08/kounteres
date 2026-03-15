@@ -1,0 +1,138 @@
+17-01-2023
+
+ALTER TABLE `sm_customer_login` ADD `token` VARCHAR(255) NOT NULL AFTER `otp_value`, ADD `otp` MEDIUMINT NOT NULL AFTER `token`, ADD `firebase_token` LONGTEXT NOT NULL AFTER `otp`;
+
+20.1.2022
+ALTER TABLE `sm_customer_address` ADD `mobileNo` VARCHAR(50) NOT NULL AFTER `added_on`;
+30-01-2023
+ALTER TABLE `sm_shopdetail` ADD `img` VARCHAR(255) NULL AFTER `upload_pdf`;
+ALTER TABLE `sm_shopdetail` CHANGE `img` `img` VARCHAR(255) NOT NULL;
+ALTER TABLE `sm_shopdetail` CHANGE `name` `name` VARCHAR(255) CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL COMMENT 'shop_name';
+ALTER TABLE `sm_shopdetail` ADD `partner_name` VARCHAR(255) NOT NULL AFTER `name`;
+ALTER TABLE `sm_customer_login` ADD `shop_id` INT NOT NULL DEFAULT '0' AFTER `logged_on`;
+
+31-01-2023
+ALTER TABLE `sm_shopdetail` ADD `front_aimg` TEXT NOT NULL AFTER `aadhar_card`, ADD `back_aimg` TEXT NOT NULL AFTER `front_aimg`;
+ALTER TABLE `sm_shopdetail` ADD `pan_img` VARCHAR(255) NOT NULL AFTER `pan_card`;
+
+ALTER TABLE `sm_shopdetail` ADD `food_licence_img` VARCHAR(255) NOT NULL AFTER `licence_no`;
+
+ALTER TABLE `sm_shopdetail` ADD `passbook_img` VARCHAR(255) NOT NULL AFTER `acc_name`;
+ALTER TABLE `sm_shopdetail` ADD `gst_img` VARCHAR(255) NOT NULL AFTER `gst_no`;
+
+
+10-02-2022
+
+CREATE TABLE `db_littlechillies`.`sm_banner` (`id` INT NOT NULL AUTO_INCREMENT , `img` TEXT NOT NULL , `status` TINYINT NOT NULL DEFAULT '1' , PRIMARY KEY (`id`)) ENGINE = InnoDB;
+INSERT INTO `sm_banner` (`id`, `img`, `status`) VALUES (NULL, '/assets/website/images/banner.jpg', '1'), (NULL, '/assets/website/images/banner1.jpg', '1'), (NULL, '/assets/website/images/banner2.jpg', '1'), (NULL, '/assets/website/images/banner3.jpg', '1');
+
+ALTER TABLE `sm_customer_address` ADD `primary_add` TINYINT NOT NULL DEFAULT '0' AFTER `mobileNo`;
+
+CREATE TABLE `db_littlechillies`.`sm_paymentmethod` (`id` TINYINT NOT NULL AUTO_INCREMENT , `method_name` VARCHAR(50) NOT NULL , `active_status` TINYINT NOT NULL DEFAULT '1' , PRIMARY KEY (`id`)) ENGINE = InnoDB;
+
+INSERT INTO `sm_paymentmethod` (`id`, `method_name`, `active_status`) VALUES (NULL, 'Online', '1'), (NULL, 'Cash', '1');
+
+ALTER TABLE `sm_paymentmethod` ADD `payment_code` TINYINT NOT NULL DEFAULT '1' AFTER `id`;
+
+
+12-2-2023
+ALTER TABLE `sm_product` CHANGE `id` `id` INT(11) NOT NULL AUTO_INCREMENT;
+ALTER TABLE `sm_productimage` CHANGE `id` `id` INT(11) NOT NULL AUTO_INCREMENT;
+ALTER TABLE `sm_stock` CHANGE `id` `id` INT(11) NOT NULL AUTO_INCREMENT;
+ALTER TABLE `sm_stock_detail` CHANGE `id` `id` INT(11) NOT NULL AUTO_INCREMENT;
+ALTER TABLE `sm_product_detail` CHANGE `id` `id` INT(11) NOT NULL AUTO_INCREMENT;
+
+14 feb
+ALTER TABLE `sm_product` ADD `bstselling_status` TINYINT NOT NULL DEFAULT '0' AFTER `status`, ADD `bs_adddate` DATETIME NULL DEFAULT NULL AFTER `bstselling_status`;
+15 feb
+ALTER TABLE `sm_order_product` ADD `discount` FLOAT(14,1) NOT NULL AFTER `mrp`, ADD `delivery_charge` INT NOT NULL AFTER `discount`;
+
+
+22-02-2023
+CREATE TABLE `db_littlechillies`.`sm_deliveryamt` (`id` INT NOT NULL AUTO_INCREMENT , `amount` FLOAT(20,2) NOT NULL , `status` TINYINT NOT NULL DEFAULT '1' , PRIMARY KEY (`id`)) ENGINE = InnoDB;
+CREATE TABLE `db_littlechillies`.`sm_deliverywithin` (`id` TINYINT NOT NULL AUTO_INCREMENT , `description` TEXT NOT NULL , `status` TINYINT NOT NULL DEFAULT '1' , PRIMARY KEY (`id`)) ENGINE = InnoDB;
+INSERT INTO `sm_deliverywithin` (`id`, `description`, `status`) VALUES (NULL, 'Delivery within 7-10 Days!', '1');
+INSERT INTO `sm_deliveryamt` (`id`, `amount`, `status`) VALUES (NULL, '699', '1');
+
+
+27-03-2023
+CREATE TABLE `db_littlechillies`.`sm_srocket` (`id` TINYINT NOT NULL AUTO_INCREMENT , `token` TEXT NOT NULL , `created_time` DATETIME NOT NULL , `status` TINYINT NOT NULL DEFAULT '1' , PRIMARY KEY (`id`)) ENGINE = InnoDB;
+TRUNCATE `sm_barcode`;
+TRUNCATE `sm_blog`;
+TRUNCATE `sm_brand`;
+TRUNCATE `sm_cart`;
+TRUNCATE `sm_chats`;
+TRUNCATE `sm_delivery`;
+TRUNCATE `sm_deliveryamt`;
+TRUNCATE `sm_deliverywithin`;
+TRUNCATE `sm_directorder`;
+TRUNCATE `sm_directorder_detail`;
+TRUNCATE `sm_directorder_payment`;
+TRUNCATE `sm_directorder_temp`;
+TRUNCATE `sm_enquirydetail`;
+TRUNCATE `sm_enquirytemp`;
+TRUNCATE `sm_gift`;
+TRUNCATE `sm_inventory_gst`;
+TRUNCATE `sm_inventory_purchase`;
+TRUNCATE `sm_inventory_purchaseproducts`;
+TRUNCATE `sm_inventory_purchasetemp`;
+TRUNCATE `sm_inventory_sales`;
+TRUNCATE `sm_inventory_supplier`;
+TRUNCATE `sm_invoice`;
+TRUNCATE `sm_notice`;
+TRUNCATE `sm_offerarea`;
+TRUNCATE `sm_order`;
+TRUNCATE `sm_order_payment`;
+TRUNCATE `sm_order_product`;
+TRUNCATE `sm_order_status`;
+TRUNCATE `sm_payment`;
+TRUNCATE `sm_product`;
+TRUNCATE `sm_productimage`;
+TRUNCATE `sm_productpincode`;
+TRUNCATE `sm_product_detail`;
+TRUNCATE `sm_purchaseenquiry`;
+TRUNCATE `sm_purchaseorder_detail`;
+TRUNCATE `sm_purchaseorder_payment`;
+TRUNCATE `sm_purchaseorder_temp`;
+TRUNCATE `sm_purchaseresponse`;
+TRUNCATE `sm_purchase_order`;
+TRUNCATE `sm_purchase_payment`;
+TRUNCATE `sm_rating`;
+TRUNCATE `sm_responsedetail`;
+TRUNCATE `sm_responsetemp`;
+TRUNCATE `sm_stock`;
+TRUNCATE `sm_stockout`;
+TRUNCATE `sm_stock_detail`;
+TRUNCATE `sm_webcatdesign`;
+TRUNCATE `sm_webcatgrid`;
+
+
+ALTER TABLE `sm_order` ADD `rorder_id` VARCHAR(255) NOT NULL AFTER `cur_time`, ADD `rshipment_id` INT NOT NULL AFTER `rorder_id`, ADD `rstatus` VARCHAR(50) NOT NULL AFTER `rshipment_id`, ADD `rstatus_code` INT NOT NULL AFTER `rstatus`, ADD `onboarding_completed_now` INT NOT NULL AFTER `rstatus_code`, ADD `awb_code` VARCHAR(100) NOT NULL AFTER `onboarding_completed_now`, ADD `courier_company_id` VARCHAR(100) NOT NULL AFTER `awb_code`, ADD `courier_name` VARCHAR(100) NOT NULL AFTER `courier_company_id`, ADD `length` FLOAT(14,2) NOT NULL AFTER `courier_name`, ADD `breath` FLOAT(14,2) NOT NULL AFTER `length`, ADD `height` FLOAT(14,2) NOT NULL AFTER `breath`, ADD `weight` FLOAT(14,2) NOT NULL AFTER `height`;
+4-10-2023
+
+ALTER TABLE `sm_order` ADD `tax` FLOAT(14,2) NOT NULL AFTER `wallet`;
+
+
+CREATE TABLE `db_littlechillies`.`sm_web_video` (`id` TINYINT NOT NULL , `video` TEXT NOT NULL , `status` TINYINT NOT NULL DEFAULT '1' ) ENGINE = InnoDB;
+ALTER TABLE `sm_web_video` CHANGE `id` `id` TINYINT(4) NOT NULL AUTO_INCREMENT, add PRIMARY KEY (`id`);
+Warning: POST Content-Length of 65502788 bytes exceeds the limit of 41943040 bytes in Unknown on line 0
+
+
+CREATE TABLE `db_littlechillies`.`sm_certificate` (`id` INT NOT NULL AUTO_INCREMENT , `img` TEXT NOT NULL , `status` TINYINT NOT NULL DEFAULT '1' , PRIMARY KEY (`id`)) ENGINE = InnoDB;
+CREATE TABLE `db_littlechillies`.`sm_message` (`id` INT NOT NULL AUTO_INCREMENT , `description` TEXT NOT NULL , `status` TINYINT NOT NULL DEFAULT '1' , PRIMARY KEY (`id`)) ENGINE = InnoDB;
+
+INSERT INTO `sm_message` (`id`, `description`, `status`) VALUES (NULL, 'vfdsgdfg', '1');
+
+CREATE TABLE `db_littlechillies`.`sm_footerimg` (`id` INT NOT NULL AUTO_INCREMENT , `footerimg` TEXT NOT NULL , `status` TINYINT NOT NULL DEFAULT '1' , PRIMARY KEY (`id`)) ENGINE = InnoDB;
+
+
+22-04-2023
+ALTER TABLE `sm_order_payment` ADD `order_status` VARCHAR(255) NOT NULL AFTER `status`;
+ALTER TABLE `sm_order_payment` ADD `payment_mode` VARCHAR(255) NOT NULL AFTER `order_status`, ADD `traking_id` VARCHAR(255) NOT NULL AFTER `payment_mode`, ADD `bank_ref_no` VARCHAR(255) NOT NULL AFTER `traking_id`, ADD `delivery_tel` VARCHAR(255) NOT NULL AFTER `bank_ref_no`;
+
+
+
+
+
+
+CREATE TABLE `db_littlechillies`.`sm_bannertwoapp` (`id` INT NOT NULL AUTO_INCREMENT , `img` TEXT NOT NULL , `status` TINYINT NOT NULL DEFAULT '1' , PRIMARY KEY (`id`)) ENGINE = InnoDB;
